@@ -13,7 +13,7 @@ import re
 import threading
 
 DATA = pathlib.Path(__file__).resolve().parent.parent / "data"
-DEFAULTS = {"hide_window": False, "task": "", "task_day": "", "said_work": {}, "decided": {}, "safari_checked": ""}
+DEFAULTS = {"task": "", "task_day": "", "said_work": {}, "decided": {}, "safari_checked": ""}
 MOST_KEPT = 3000
 # One site, many moods: here an answer covers one page, never the whole site.
 MIXED_SITES = {"youtube.com", "youtu.be"}

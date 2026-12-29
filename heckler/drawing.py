@@ -323,3 +323,41 @@ def _sparkles(pen, t, amount):
             r = s if k % 2 == 0 else s * 0.35
             star.append((x + r * math.cos(k * math.pi / 4), y + r * math.sin(k * math.pi / 4)))
         pen.shape(star, (1.0, 0.82, 0.30, 1), INK, 2.5, wobble=0, curved=False)
+
+
+BUBBLE = (292, 184)          # the speech bubble's size on screen
+BUBBLE_TIP = (288, 110)      # where its tail ends, next to the jar
+QUESTION = ("WHICH IS IT?", 13, (56, 15, 140, 20))       # words, size, (left, top, width, height)
+OR = ("OR", 11, (56, 77, 140, 16))
+# words, size, (left, top, width, height), colour
+ANSWERS = (("THIS IS WORK", 15, (30, 39, 192, 37), (0.72, 0.91, 0.86)),
+           ("I'M TAKING A BREAK\nFOR 10 MINS", 13, (30, 95, 192, 49), (1.00, 0.86, 0.45)))
+
+
+def bubble():
+    """The comic speech bubble beside him, in the same shape format as Brian."""
+    cx, cy, rx, ry = 126, 88, 122, 84
+
+    def edge(degrees):
+        # A little squarer than an oval, so the buttons fit.
+        a = math.radians(degrees)
+        c, s = math.cos(a), math.sin(a)
+        return (cx + rx * math.copysign(abs(c) ** 0.75, c), cy + ry * math.copysign(abs(s) ** 0.75, s))
+
+    outline = smooth([edge(d) for d in range(27, 367, 13)])
+    (ax, ay), (bx, by), (tx, ty) = edge(27), outline[-1][-2:], BUBBLE_TIP
+    outline += [("C", bx + 8, by + 10, tx - 22, ty - 8, tx, ty),
+                ("C", tx - 26, ty + 4, ax + 14, ay + 2, ax, ay), ("Z",)]
+    return [(outline, WHITE, HALO, 7.5), (outline, WHITE, INK, 3.2)]
+
+
+def answer_button(width, height, colour):
+    """A chunky comic button: a coloured face on a dark edge, so it looks pressable."""
+    def slab(top, bottom):
+        l, r, q = 2, width - 2, 11
+        k = q * 0.45
+        return [("M", l + q, top), ("L", r - q, top), ("C", r - k, top, r, top + k, r, top + q),
+                ("L", r, bottom - q), ("C", r, bottom - k, r - k, bottom, r - q, bottom),
+                ("L", l + q, bottom), ("C", l + k, bottom, l, bottom - k, l, bottom - q),
+                ("L", l, top + q), ("C", l, top + k, l + k, top, l + q, top), ("Z",)]
+    return [(slab(5, height - 2), INK, INK, 2.4), (slab(2, height - 6), colour + (1,), INK, 2.4)]

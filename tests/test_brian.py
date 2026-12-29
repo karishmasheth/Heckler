@@ -62,6 +62,15 @@ class Drawing(unittest.TestCase):
                             self.assertTrue(width / 2 <= x <= drawing.WIDTH - width / 2, (b.mood, b.time, "x", x))
                             self.assertTrue(width / 2 <= y <= drawing.HEIGHT - width / 2, (b.mood, b.time, "y", y))
 
+    def test_bubble_fits_and_points_at_him(self):
+        for cmds, _f, _s, width in drawing.bubble():
+            for c in cmds:
+                for x, y in zip(c[1::2], c[2::2]):
+                    self.assertTrue(0 <= x <= drawing.BUBBLE[0] and 0 <= y <= drawing.BUBBLE[1], (x, y))
+        boxes = [drawing.QUESTION[2], drawing.ANSWERS[0][2], drawing.OR[2], drawing.ANSWERS[1][2]]
+        for upper, lower in zip(boxes, boxes[1:]):
+            self.assertLessEqual(upper[1] + upper[3], lower[1])      # nothing overlaps
+
     def test_colour_change_is_gradual(self):
         b = moods.Brian()
         b.play_story()
