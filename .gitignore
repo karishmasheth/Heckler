@@ -1,0 +1,16 @@
+# Your private key. Never goes to GitHub.
+.env
+.env.*
+!.env.example
+
+# What Brian remembers about you
+data/
+
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Private notes and helpers, kept on the maker's own Mac
+PROGRESS.md
+prepare-github.sh

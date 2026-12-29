@@ -1,0 +1,4 @@
+pyobjc-core==13.1
+pyobjc-framework-Cocoa==13.1
+pyobjc-framework-Quartz==13.1
+certifi==2026.11.20
